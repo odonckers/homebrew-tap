@@ -3,28 +3,31 @@
 class Botd < Formula
   desc "Backing daemon for bots that anyone can attach to"
   homepage "https://botd.sh"
-  version "0.1.0"
+  version "0.2.0"
   license "MIT"
+
+  # botd runs its own PostgreSQL cluster with these programs.
+  depends_on "postgresql@17"
 
   on_macos do
     on_arm do
-      url "https://github.com/odonckers/botd/releases/download/v0.1.0/botd-darwin-arm64.tar.gz"
-      sha256 "2f8362e279c2767768a13675dfccef7242018a921cc766d92f4081ab87782d14"
+      url "https://github.com/odonckers/botd/releases/download/v0.2.0/botd-darwin-arm64.tar.gz"
+      sha256 "5bbe742850c72967acbc3f9cdc812901fe1b710d9a0d8fddd54428e046ff27d6"
     end
     on_intel do
-      url "https://github.com/odonckers/botd/releases/download/v0.1.0/botd-darwin-x64.tar.gz"
-      sha256 "80b6ca85a067c163e40bc31b0497254aa2931f561899e687cf5f0b37f5808a87"
+      url "https://github.com/odonckers/botd/releases/download/v0.2.0/botd-darwin-x64.tar.gz"
+      sha256 "e22f2606283e7cedd5135e3415cb9441032332a70bc16ad0606430f5991688d6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/odonckers/botd/releases/download/v0.1.0/botd-linux-arm64.tar.gz"
-      sha256 "3c3ebe6332cb7e6f46558f0ffcfb372879a77791bc48f13768ad2397a328b016"
+      url "https://github.com/odonckers/botd/releases/download/v0.2.0/botd-linux-arm64.tar.gz"
+      sha256 "2a932611589a99c8c522a0c829575fe395969c26e491664071eb22ec34b79e1c"
     end
     on_intel do
-      url "https://github.com/odonckers/botd/releases/download/v0.1.0/botd-linux-x64.tar.gz"
-      sha256 "2bbfdb08f6ef3936462a5ffddc9e06d0f0e6573dd8f9ad2fddc44ae29c54f6df"
+      url "https://github.com/odonckers/botd/releases/download/v0.2.0/botd-linux-x64.tar.gz"
+      sha256 "0b416db6cd760a7813b7fef389315e307c00beec4b1103846a7cd28cfe1c197e"
     end
   end
 
@@ -37,7 +40,8 @@ class Botd < Formula
       bot starts botd in the background when none is running.
       To run botd and botmemd as user services instead:
         botd service install
-      Run it again after brew upgrade botd, so the services start the new version.
+      After brew upgrade botd, restart them so they run the new version:
+        botd service restart
     EOS
   end
 
