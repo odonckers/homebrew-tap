@@ -2,9 +2,9 @@
 class Botui < Formula
   desc "Terminal client for botd sessions, tasks and approvals"
   homepage "https://botd.sh/clients/#botui"
-  url "https://github.com/odonckers/botui/archive/f65927dd875de22f4e6a5f935b680529adfca313.tar.gz"
+  url "https://github.com/odonckers/botui/archive/d6b2fdd8eb33458ae8814041c808910ae9e874f2.tar.gz"
   version "0.3.0"
-  sha256 "ee84637fefce0309faaba0953fb5acd762fba8019b055d0cd487a91aa5d4a1f4"
+  sha256 "7a478d97d705a869b28c3cd2b9bb41b1e21c670260e68ba3ebad7ec0813dbf07"
   license "MIT"
 
   depends_on "rust" => :build
