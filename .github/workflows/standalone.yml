@@ -1,0 +1,36 @@
+name: Standalone Homebrew packages
+on:
+  pull_request:
+    paths:
+      - Formula/botui.rb
+      - Formula/botd-mem.rb
+      - .github/workflows/standalone.yml
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install and test the proposed formulas from this checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          tap="$(brew --repository)/Library/Taps/odonckers/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          test ! -e "$tap"
+          ln -s "$GITHUB_WORKSPACE" "$tap"
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          for formula in botd-mem botui; do
+            ruby -c "Formula/$formula.rb"
+            brew install --build-from-source "odonckers/tap/$formula"
+            brew test "odonckers/tap/$formula"
+          done
