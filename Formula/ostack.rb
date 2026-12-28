@@ -2,16 +2,20 @@
 class Ostack < Formula
   desc "Native multi-harness installer for ostack skills and workflows"
   homepage "https://github.com/odonckers/skills"
-  url "https://github.com/odonckers/skills/releases/download/v2.5.1/ostack-v2.5.1.tar.gz"
-  version "2.5.1"
-  sha256 "7b95e27bc49cc020afb682283eb545c8db8b299a93418a9ca4a1433bc53ff719"
+  url "https://github.com/odonckers/skills/releases/download/v2.5.2/ostack-v2.5.2.tar.gz"
+  version "2.5.2"
+  sha256 "1f922bdc4623677fccddc6634bf0d2d24dd098d31f137f3384b924a65f6cf0a1"
   license "MIT"
 
   depends_on "node"
 
   def install
     libexec.install "ostack.mjs"
-    (bin/"ostack").write_env_script Formula["node"].opt_bin/"node", libexec/"ostack.mjs"
+    (bin/"ostack").write <<~EOS
+      #!/bin/bash
+      exec "#{Formula["node"].opt_bin}/node" "#{libexec}/ostack.mjs" "$@"
+    EOS
+    chmod 0755, bin/"ostack"
   end
 
   test do
