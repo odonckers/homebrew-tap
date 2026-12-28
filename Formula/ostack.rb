@@ -2,9 +2,9 @@
 class Ostack < Formula
   desc "Native multi-harness installer for ostack skills and workflows"
   homepage "https://github.com/odonckers/skills"
-  url "https://github.com/odonckers/skills/releases/download/v2.6.1/ostack-v2.6.1.tar.gz"
-  version "2.6.1"
-  sha256 "37a945dbfee5c73bad3129feab464e1ece5d1e66644b139e55ab4b041e8d5bc7"
+  url "https://github.com/odonckers/skills/releases/download/v2.6.2/ostack-v2.6.2.tar.gz"
+  version "2.6.2"
+  sha256 "2e0b1fdd5481616d05174a0c8d2a7d675f3aa30269894197b071f1e193c39a8e"
   license "MIT"
 
   depends_on "node"
